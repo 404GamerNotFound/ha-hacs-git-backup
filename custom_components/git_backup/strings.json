@@ -1,0 +1,44 @@
+{
+  "title": "Git Backup",
+  "config": {
+    "abort": {
+      "already_configured": "This Git remote is already configured.",
+      "reauth_successful": "Git authentication was updated successfully."
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to the Git remote.",
+      "git_not_installed": "The git executable is not available in this Home Assistant runtime.",
+      "insufficient_permissions": "The Git remote rejected write access. Check branch protection and read/write permissions.",
+      "invalid_auth": "The Git credentials are invalid.",
+      "invalid_remote_url": "Enter a valid Git remote URL, for example https://host/owner/repo.git, ssh://git@host/owner/repo.git or git@host:owner/repo.git.",
+      "password_mismatch": "The encryption passwords do not match.",
+      "password_too_short": "Use an encryption password with at least 16 characters."
+    },
+    "step": {
+      "user": {
+        "title": "Link Git remote",
+        "description": "Backups are encrypted locally with AES-256-GCM and pushed to a normal Git remote. HTTPS remotes can use username and token. SSH remotes use the SSH setup available to Home Assistant. Keep the encryption password safe: existing backups cannot be restored without it.",
+        "data": {
+          "remote_url": "Git remote URL",
+          "username": "Username",
+          "access_token": "Token or password",
+          "encryption_password": "Encryption password",
+          "encryption_password_confirm": "Confirm encryption password"
+        },
+        "data_description": {
+          "remote_url": "https://host/owner/repo.git, ssh://git@host/owner/repo.git, git@host:owner/repo.git or an absolute local path",
+          "username": "Optional for HTTPS remotes. For GitHub tokens, any non-empty username usually works.",
+          "access_token": "Optional. Leave empty for SSH remotes or remotes that do not need credentials."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Git",
+        "description": "Enter updated credentials for {remote}.",
+        "data": {
+          "username": "Username",
+          "access_token": "Token or password"
+        }
+      }
+    }
+  }
+}

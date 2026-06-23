@@ -1,0 +1,13 @@
+{
+  "domain": "git_backup",
+  "name": "Git Backup",
+  "after_dependencies": ["backup"],
+  "codeowners": ["@tonybruser"],
+  "config_flow": true,
+  "documentation": "https://github.com/tonybruser/ha-hacs-git-backup",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tonybruser/ha-hacs-git-backup/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

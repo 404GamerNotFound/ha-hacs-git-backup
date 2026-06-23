@@ -1,0 +1,44 @@
+{
+  "title": "Git-Backup",
+  "config": {
+    "abort": {
+      "already_configured": "Dieses Git-Remote ist bereits konfiguriert.",
+      "reauth_successful": "Die Git-Authentifizierung wurde erfolgreich aktualisiert."
+    },
+    "error": {
+      "cannot_connect": "Das Git-Remote ist nicht erreichbar.",
+      "git_not_installed": "Die ausführbare Datei git ist in dieser Home-Assistant-Laufzeit nicht verfügbar.",
+      "insufficient_permissions": "Das Git-Remote hat den Schreibzugriff abgelehnt. Prüfe Branch-Schutz und Lese-/Schreibrechte.",
+      "invalid_auth": "Die Git-Zugangsdaten sind ungültig.",
+      "invalid_remote_url": "Gib eine gültige Git-Remote-URL ein, zum Beispiel https://host/owner/repo.git, ssh://git@host/owner/repo.git oder git@host:owner/repo.git.",
+      "password_mismatch": "Die Verschlüsselungskennwörter stimmen nicht überein.",
+      "password_too_short": "Das Verschlüsselungskennwort muss mindestens 16 Zeichen lang sein."
+    },
+    "step": {
+      "user": {
+        "title": "Git-Remote verknüpfen",
+        "description": "Backups werden lokal mit AES-256-GCM verschlüsselt und in ein normales Git-Remote gepusht. HTTPS-Remotes können Benutzername und Token verwenden. SSH-Remotes nutzen die SSH-Konfiguration, die Home Assistant zur Verfügung steht. Bewahre das Verschlüsselungskennwort sicher auf: Ohne dieses Kennwort können vorhandene Backups nicht wiederhergestellt werden.",
+        "data": {
+          "remote_url": "Git-Remote-URL",
+          "username": "Benutzername",
+          "access_token": "Token oder Kennwort",
+          "encryption_password": "Verschlüsselungskennwort",
+          "encryption_password_confirm": "Verschlüsselungskennwort bestätigen"
+        },
+        "data_description": {
+          "remote_url": "https://host/owner/repo.git, ssh://git@host/owner/repo.git, git@host:owner/repo.git oder ein absoluter lokaler Pfad",
+          "username": "Optional für HTTPS-Remotes. Bei GitHub-Tokens funktioniert normalerweise ein beliebiger nicht leerer Benutzername.",
+          "access_token": "Optional. Für SSH-Remotes oder Remotes ohne Zugangsdaten leer lassen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Git neu verbinden",
+        "description": "Gib aktualisierte Zugangsdaten für {remote} ein.",
+        "data": {
+          "username": "Benutzername",
+          "access_token": "Token oder Kennwort"
+        }
+      }
+    }
+  }
+}
